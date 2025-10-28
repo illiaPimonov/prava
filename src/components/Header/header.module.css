@@ -1,0 +1,163 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 50;
+  height: 64px;
+  width: 583px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  transform: translateX(-50%);
+  margin-top: 16px;
+}
+.mobile_menu {
+display: none;
+} 
+.reached {
+  color: #111827;
+  backdrop-filter: blur(15px);
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.initial {
+  color: #111827;
+  border: none;
+  backdrop-filter: none;
+}
+
+.nav {
+  display: flex;
+  column-gap: 27px;
+  font-size: 14px;
+  line-height: 140%;
+}
+
+.link {
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: -2.5%;
+  font-weight: bold;
+}
+
+.main {
+  scroll-behavior: smooth;
+  display: flex;
+}
+
+.header_cont {
+  display: flex;
+  height: 148px;
+  padding-left: 48px;
+  padding-right: 48px;
+  padding-top: 16px;
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+
+.header_mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .btn_cont {
+    display: none;
+  }
+
+  .main {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    display: none;
+  }
+
+  .header_mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 78px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 0 24px;
+  }
+
+    .no_shadow {
+    box-shadow: none !important; /* ✅ убираем тень */
+  }
+
+  .header_mobile_logo {
+    font-size: 20px;
+    color: #111827;
+    font-weight: 600;
+  }
+
+  .burger {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+  }
+
+  /* ====== MOBILE MENU ====== */
+  .mobile_menu {
+    position: fixed;
+    top: 78px; /* под шапкой */
+    left: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    z-index: 999;
+
+    /* анимация появления */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .menu_open {
+    max-height: 615px;
+    opacity: 1;
+  }
+
+  .mobile_link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  .mobile_link:hover {
+    color: #11155C;
+  }
+
+  .mobile_cont {
+    display: flex;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    align-items: center;
+    border-top: 1px solid #E9E9E9;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}

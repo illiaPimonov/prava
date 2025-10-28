@@ -1,0 +1,97 @@
+.root {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.group {
+  /* для паузы по hover */
+}
+.group:hover .animate {
+  animation-play-state: paused;
+}
+
+.fadeLeft,
+.fadeRight {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  z-index: 10;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, #fff, rgba(255,255,255,0));
+}
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, #fff, rgba(255,255,255,0));
+}
+
+.track {
+  display: inline-flex;
+  gap: 16px;
+  padding: 16px;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate {
+  animation: marquee var(--marquee-duration, 35s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate { animation: none; }
+}
+
+.card {
+  min-width: 380px;
+  max-width: 320px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+  padding: 32px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 16px;
+}
+
+.name {
+    font-size: 16px;
+    line-height: 140%;
+    font-weight:bolder;
+    color: #000000;
+}
+.text {
+    font-size: 15px;
+    line-height: 140%;
+    color: #000000;
+}
+
+.city {
+    color: #6F6F6F;
+    font-size: 15px;
+    line-height: 140%;
+}
+
+@media (max-width:376px) {
+  .card {
+    width: 320px;
+  }
+}

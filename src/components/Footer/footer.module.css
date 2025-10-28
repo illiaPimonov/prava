@@ -1,0 +1,43 @@
+.footer {
+    height: 197px;
+    width: 100%;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.menu {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.container {
+    display: flex;
+    gap: 27px;
+    font-size:14px;
+    font-weight: bold;
+}
+
+.rights {
+    display: flex;
+    justify-content: space-between;
+}
+
+.left {
+    display: flex;
+    gap: 16px;
+}
+
+.captions {
+    color: #11155C;
+    font-size: 12px;
+    line-height: 140%;
+}
+
+@media (max-width:900px) {
+    .container {
+        flex-direction: column;
+    }
+}

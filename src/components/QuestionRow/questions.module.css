@@ -1,0 +1,97 @@
+.q_sec {
+  border-bottom: 1px solid #E9E9E9;
+  padding: 25px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+}
+
+/* кнопка (вопрос + chevron) */
+.q_btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+    width: 28px;
+    height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading_md {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* chevron */
+.chevron {
+  width: 18px;
+  height: 18px;
+  color: #9CA3AF;
+  transition: transform 180ms ease;
+}
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ответ (появляется снизу) */
+.q_sec_r {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: max-height 220ms ease, opacity 220ms ease, transform 220ms ease;
+}
+.q_sec_r_open {
+  max-width: 343px;
+  max-height: 200px; /* можешь увеличить, если ответ длинный */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.paragraph {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6F6F6F;
+  margin: 0;
+  max-width: 450;
+}
+
+.test {
+    min-width: 580px;
+    display: flex;
+    min-width: 580px;
+    justify-content: space-between;
+}
+
+.q_btn { position: relative; }
+.chevronImg {
+  width: 18px;
+  height: 18px;
+  transition: transform 160ms ease;
+}
+.q_btn_open .chevronImg {
+  transform: rotate(180deg);
+}
+
+.testing {
+  position: absolute;
+  right: 0;
+  top: 30px;
+}
+
+.left_sect {
+  max-width: 343px;
+}
+
+@media (max-width:400px) {
+    .left_sect {
+    max-width: 323px;
+  }
+}

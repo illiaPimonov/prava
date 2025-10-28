@@ -1,0 +1,115 @@
+.questions {
+    width: 100%;
+    padding-top: 80px;
+    display: flex;
+    gap: 80px;
+    margin-bottom: 120px;
+    flex-direction: column;
+}
+
+.upper_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.heading {
+    font-size: 60px;
+    line-height: 90%;
+}
+
+/* ⚠️ Лучше не фиксировать высоту, иначе обрежет ответ
+.lower_section {
+    height: 481px;
+} */
+.lower_section {
+    width: 100%;
+    border-top: 1px solid #E9E9E9;
+}
+
+/* Ряд вопроса+ответ */
+.q_sec {
+    display: flex;
+    flex-direction: column; /* на мобилке ответ под вопросом; можно вернуть row на десктопе */
+    gap: 8px;
+    padding: 25px 130px 25px 0;
+    border-bottom: 1px solid #E9E9E9;
+}
+
+/* Шапка-кнопка (вопрос + chevron) */
+.q_sec_l {
+    display: flex;
+    align-items: center;
+}
+
+.q_btn {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+}
+
+.heading_md {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* Панель с ответом (раскрывающаяся) */
+.q_sec_r {
+    max-width: 450px;
+
+    overflow: hidden;
+    max-height: 0;          /* закрыто по умолчанию */
+    opacity: 0;
+    transition: max-height 220ms ease, opacity 220ms ease, padding-top 220ms ease;
+    padding-top: 0;
+    display: flex;
+}
+
+.q_sec_r__open {
+    opacity: 1;
+    padding-top: 8px;
+}
+
+/* chevron */
+.chevron {
+    width: 18px;
+    height: 18px;
+    transition: transform 200ms ease;
+}
+.chevron__open {
+    transform: rotate(90deg);
+}
+
+.paragraph {
+    font-size: 15px;
+    color: #6F6F6F;
+    margin: 0;
+}
+
+/* необязательно: на больших экранах вопрос слева, ответ справа */
+@media (min-width: 1024px) {
+    .q_sec {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .q_sec_l { flex: 1; }
+    .q_sec_r { flex: 0 0 auto; }
+}
+
+@media (max-width:480px) {
+    .upper_section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+}
